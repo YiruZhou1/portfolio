@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yiru Zhou · Design Portfolio</title>
+  <meta name="description" content="Yiru Zhou: graphic design, illustration and photography portfolio.">
+  <link rel="icon" href="images/brand/dot.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/image-list.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/site.js" defer></script>
+</head>
+<body data-page="welcome">
+  <header id="site-header"></header>
+
+  <main>
+    <!-- Hero: signature over the main photo -->
+    <section class="wrap hero">
+      <h1 class="hero-signature">
+        <img class="sig-stroke" src="images/brand/signature-hero-vector.svg" alt="">
+        <img class="sig-letters" src="images/brand/signature-hero-group.svg" alt="">
+        <span class="sig-label" aria-label="Yiru, design portfolio"><span>design</span><span>portfolio</span></span>
+      </h1>
+      <img class="hero-photo" src="images/home/img-3660.jpg" alt="Portrait of Yiru Zhou" fetchpriority="high">
+    </section>
+
+    <div class="hero-cta">
+      <a class="button" href="design.html">see my work!</a>
+    </div>
+
+    <!-- About -->
+    <section class="wrap about" id="about">
+      <h2 class="side-title dot">about me</h2>
+      <img class="about-wide" src="images/home/img-1391.jpg" alt="Yiru behind an aquarium of goldfish" loading="lazy">
+      <img class="about-small one" src="images/home/img-3949.jpg" alt="Yiru by a canal lined with colorful buildings" loading="lazy">
+      <img class="about-small two" src="images/home/img-4127.jpg" alt="Yiru sketching outdoors" loading="lazy">
+      <div class="about-text">
+        <p>Hi! I’m Yiru, a Business and Design student at Northeastern University, minoring in data science. I started with traditional art (graphite, watercolor, acrylic) and now work across graphic design, digital illustration, and photography. My favorite work blends the two: hand-drawn, illustrative elements brought into graphic design to make visuals that feel intentional and expressive. Whether I’m working with a brush or a screen, I want to make work that connects people and tells stories. I’m currently looking for full-time design roles starting summer 2027.</p>
+        <p>Outside of design, I love to travel, try new restaurants, and be creative. I am currently top 5% of worldwide reviewers on Beli!</p>
+      </div>
+    </section>
+
+    <!-- Resume -->
+    <section class="resume" id="resume">
+      <div class="wrap">
+        <!-- To update: replace files/resume.pdf, then run scripts/export_images.py to refresh the preview -->
+        <div class="resume-layout">
+          <a class="resume-sheet" href="files/resume.pdf" target="_blank" rel="noopener" title="Open resume PDF">
+            <img src="files/resume-preview.jpg" alt="Yiru Zhou's resume" width="1700" height="2200" loading="lazy">
+          </a>
+          <h2 class="side-title dot">resume</h2>
+        </div>
+        <a class="button resume-download" href="files/resume.pdf" download="Yiru_Zhou_Resume.pdf">download resume</a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="on-dark"></footer>
+</body>
+</html>
