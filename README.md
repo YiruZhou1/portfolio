@@ -40,11 +40,19 @@ Then open http://localhost:8000. Press Ctrl+C to stop it.
 1. Put the full-size file in `Portfolio/CURRENT IMAGES/<project>/`.
 2. Run `python3 scripts/export_images.py` from inside `portfolio-website`.
 
-**Add a design project.** In `js/data.js`, copy an existing project block and edit it.
-- `folder: "design/<name>"` shows every image in that folder.
-- `groups: [...]` lets you choose the order and add captions (see Sierra).
-- A project with no images yet stays hidden, which is why Bap's Birthday and Jingdezhen
-  don't show yet.
+**Add a design project.** In `js/data.js`, copy an existing project block and edit it. The
+comment above `PROJECTS` explains every field. In short:
+- `hero` is the big image next to the intro; `sections` hold a heading, text and a grid of items.
+- Each item is one picture (`image`) or a row of pictures (`images`), with an optional
+  `title` and `caption`. `wide: true` makes it span both columns.
+- Anything without a picture is skipped, and a project with no pictures stays hidden
+  (that's why Jingdezhen doesn't show yet).
+
+**Doodles.** The hand-drawn SVGs live in `images/doodles/`. Their positions on the home page
+are set in `index.html`; the project pages add the flowers and sparkles automatically.
+
+**Pictures from outside CURRENT IMAGES** (like the SLC finals) are listed in `EXTRA_FILES`
+at the top of `scripts/export_images.py`.
 
 **Reorder projects.** Move the blocks in `js/data.js`. The grid follows the list order.
 

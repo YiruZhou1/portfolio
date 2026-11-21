@@ -18,34 +18,67 @@
   <header id="site-header"></header>
 
   <main>
-    <!-- Hero: signature over the main photo -->
-    <section class="wrap hero">
-      <h1 class="hero-signature">
-        <img class="sig-stroke" src="images/brand/signature-hero-vector.svg" alt="">
-        <img class="sig-letters" src="images/brand/signature-hero-group.svg" alt="">
-        <span class="sig-label" aria-label="Yiru, design portfolio"><span>design</span><span>portfolio</span></span>
-      </h1>
-      <img class="hero-photo" src="images/home/img-3660.jpg" alt="Portrait of Yiru Zhou" fetchpriority="high">
+    <!-- Hero: signature, button and circles (positions match the Figma frame) -->
+    <section class="hero">
+      <div class="hero-stage">
+        <h1 class="hero-signature">
+          <img class="sig-stroke" src="images/brand/signature-hero-vector.svg" alt="">
+          <img class="sig-letters" src="images/brand/signature-hero-group.svg" alt="">
+          <span class="sig-label" aria-label="Yiru, design portfolio"><span>design</span><span>portfolio</span></span>
+        </h1>
+        <a class="button hero-button" href="design.html">see my work!</a>
+        <!-- Decorative circles -->
+        <div class="hero-circle c1" aria-hidden="true"></div>
+        <div class="hero-circle c2" aria-hidden="true"></div>
+        <div class="hero-circle c3" aria-hidden="true"></div>
+        <!-- Hand-drawn doodles on the circles (positions from Figma, as % of this area) -->
+        <div class="hero-doodles" aria-hidden="true">
+          <img src="images/doodles/sparkle-tall.svg" alt="" style="left:55.28%;top:66.93%;width:7.08%">
+          <img src="images/doodles/hero-flower-big.svg" alt="" style="left:60.74%;top:26.87%;width:21.6%">
+          <img src="images/doodles/hero-burst.svg" alt="" style="left:84.44%;top:22.22%;width:15.56%">
+          <img src="images/doodles/hero-flower-small-1.svg" alt="" style="left:78.98%;top:66.93%;width:8.25%">
+          <img src="images/doodles/hero-flower-small-2.svg" alt="" style="left:85.83%;top:73.64%;width:9.64%">
+          <img src="images/doodles/hero-sprig.svg" alt="" style="left:90.59%;top:58.66%;width:11.27%">
+          <img src="images/doodles/sparkle-small.svg" alt="" style="left:96.05%;top:11.63%;width:6.04%">
+        </div>
+      </div>
     </section>
 
-    <div class="hero-cta">
-      <a class="button" href="design.html">see my work!</a>
-    </div>
+    <!-- Featured work: edit which projects show here in js/data.js (FEATURED) -->
+    <section class="featured" aria-label="Featured work">
+      <!-- Doodle layers use the Figma frame's 1440px coordinates and sit behind the content -->
+      <div class="doodle-layer" aria-hidden="true">
+        <img src="images/doodles/featured-flower-pink.svg" alt="" style="left:993px;top:calc(100% - 100px);width:438px">
+      </div>
+      <div class="featured-row" id="featured"></div>
+    </section>
 
     <!-- About -->
     <section class="wrap about" id="about">
+      <div class="doodle-layer" aria-hidden="true">
+        <img src="images/doodles/about-burst-pink.svg" alt="" style="left:905px;top:356px;width:263px">
+        <img src="images/doodles/about-sparkle-1.svg" alt="" style="left:1232px;top:400px;width:86px;transform:rotate(18deg)">
+        <img src="images/doodles/about-sparkle-2.svg" alt="" style="left:1285px;top:593px;width:112px;transform:rotate(10deg)">
+      </div>
       <h2 class="side-title dot">about me</h2>
-      <img class="about-wide" src="images/home/img-1391.jpg" alt="Yiru behind an aquarium of goldfish" loading="lazy">
-      <img class="about-small one" src="images/home/img-3949.jpg" alt="Yiru by a canal lined with colorful buildings" loading="lazy">
-      <img class="about-small two" src="images/home/img-4127.jpg" alt="Yiru sketching outdoors" loading="lazy">
       <div class="about-text">
-        <p>Hi! I’m Yiru, a Business and Design student at Northeastern University, minoring in data science. I started with traditional art (graphite, watercolor, acrylic) and now work across graphic design, digital illustration, and photography. My favorite work blends the two: hand-drawn, illustrative elements brought into graphic design to make visuals that feel intentional and expressive. Whether I’m working with a brush or a screen, I want to make work that connects people and tells stories. I’m currently looking for full-time design roles starting summer 2027.</p>
-        <p>Outside of design, I love to travel, try new restaurants, and be creative. I am currently top 5% of worldwide reviewers on Beli!</p>
+        <p>Hi! I’m Yiru, a Business and Design student at Northeastern University with a minor in data science. I started with traditional art (graphite, watercolor, acrylic) and now work across graphic design, illustration, and photography. My favorite work blends the two: hand-drawn, illustrative elements brought into graphic design to make visuals that feel intentional and expressive. Whether I’m working with a brush or a screen, I want to make work that connects people and tells stories. I’m currently looking for full-time design roles starting summer 2027.</p>
+        <p>When I’m away from my desk, I’m probably planning a trip, looking for a new place to eat, or playing with my dog, Skye. I’m in the top 5% of reviewers worldwide on Beli, and Skye makes plenty of appearances in my illustrations!</p>
+      </div>
+      <div class="about-photos">
+        <img class="p1" src="images/home/img-3660.jpg" alt="Yiru smiling in front of a brick wall" loading="lazy">
+        <img class="p2" src="images/home/img-3949.jpg" alt="Yiru by a canal lined with colorful buildings" loading="lazy">
+        <img class="p3" src="images/home/img-4127.jpg" alt="Yiru sketching outdoors" loading="lazy">
       </div>
     </section>
 
     <!-- Resume -->
     <section class="resume" id="resume">
+      <div class="doodle-layer" aria-hidden="true">
+        <img src="images/doodles/resume-flower-left.svg" alt="" style="left:0px;top:-12px;width:652px">
+        <img src="images/doodles/resume-burst-left.svg" alt="" style="left:117px;top:613px;width:591px">
+        <img src="images/doodles/resume-flowers-right.svg" alt="" style="left:896px;top:967px;width:439px">
+      </div>
       <div class="wrap">
         <!-- To update: replace files/resume.pdf, then run scripts/export_images.py to refresh the preview -->
         <div class="resume-layout">
@@ -54,7 +87,7 @@
           </a>
           <h2 class="side-title dot">resume</h2>
         </div>
-        <a class="button resume-download" href="files/resume.pdf" download="Yiru_Zhou_Resume.pdf">download resume</a>
+        <a class="button resume-download" href="files/resume.pdf" download="Yiru_Zhou_Resume.pdf">download</a>
       </div>
     </section>
   </main>

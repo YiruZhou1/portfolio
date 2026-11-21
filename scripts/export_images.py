@@ -33,27 +33,41 @@ JPEG_QUALITY = 82     # 0-100; 80-85 looks the same as the original at a fractio
 PORTFOLIO = Path(__file__).resolve().parents[2]          # .../Projects/Portfolio
 SITE_IMAGES = PORTFOLIO / "portfolio-website" / "images"
 
-# Where each source folder goes on the website.
-# Left side: a folder in your Portfolio folder. Right side: where it lands under images/.
-# To add a new project, add one line here (or just put it in CURRENT IMAGES; see DEFAULT below).
-SOURCES = {
-    "CURRENT IMAGES/Sierra - TJX":         "design/sierra-tjx",
-    "CURRENT IMAGES/Bap Birthday":         "design/baps-birthday",
-    "CURRENT IMAGES/Invisible String":     "design/invisible-string",
-    "CURRENT IMAGES/Design Culture Now":   "design/design-culture-now",
-    "CURRENT IMAGES/WikiBook":             "design/wikibook",
-    "CURRENT IMAGES/JDZ":                  "design/jingdezhen",
-    "CURRENT IMAGES/Illustrations":        "illustration",
-    # Photos of you used on the splash / about section of the Figma design
-    "Portfolio Branding":                  "home",
-    # Uncomment when you're ready to fill the photography page:
-    # "Photography/Headshot_Selects":      "photography/headshots",
-    # "Photography/LUY_Grad":              "photography/graduation",
+# CURRENT IMAGES is organised by section. Every sub-folder is exported automatically:
+#   CURRENT IMAGES/DESIGN/<Project>        ->  images/design/<project-name>
+#   CURRENT IMAGES/PHOTOGRAPHY/<Group>     ->  images/photography/<group-name>
+#   CURRENT IMAGES/ILLUSTRATIONS           ->  images/illustration
+# e.g. "DESIGN/Sierra - TJX" becomes images/design/sierra-tjx.
+AUTO_SECTIONS = {
+    "CURRENT IMAGES/DESIGN":       "design",
+    "CURRENT IMAGES/PHOTOGRAPHY":  "photography",
 }
 
-# Any other folder you drop into CURRENT IMAGES is exported to design/<folder-name>.
-DEFAULT_PARENT = "CURRENT IMAGES"
-DEFAULT_SECTION = "design"
+# Folders that need a different website name than the automatic one, plus extra folders.
+# Left side: a folder in your Portfolio folder. Right side: where it lands under images/.
+SOURCES = {
+    "CURRENT IMAGES/DESIGN/Bap Birthday":  "design/baps-birthday",
+    "CURRENT IMAGES/DESIGN/JDZ":           "design/jingdezhen",
+    "CURRENT IMAGES/ILLUSTRATIONS":        "illustration",
+    # Photos of you used in the About section
+    "Portfolio Branding":                  "home",
+}
+
+# Individual files from other folders (hand-picked finals).
+# Left side: a file in your Portfolio folder. Right side: the images/ folder it goes to.
+EXTRA_FILES = {
+    "Sierra Co-op 2026/SLC/SLC photos/Podium2.png":                         "design/sierra-tjx/slc",
+    "Sierra Co-op 2026/SLC/SLC photos/FINAL_featherflag.png":               "design/sierra-tjx/slc",
+    "Sierra Co-op 2026/SLC/SLC photos/badge.png":                           "design/sierra-tjx/slc",
+    "Sierra Co-op 2026/SLC/SLC photos/tshirt.png":                          "design/sierra-tjx/slc",
+    "Sierra Co-op 2026/SLC/SLC T-Shirt & Feather Flags/FINAL_SI-FY27-Feather_Flags.png": "design/sierra-tjx/slc",
+    "Sierra Co-op 2026/SLC/SLC digital/FY27-SLC-Digital Screen.png":        "design/sierra-tjx/slc",
+    "Sierra Co-op 2026/SLC/SLC print/FINAL_SI FY27-SLCCertificate.png":     "design/sierra-tjx/slc",
+    "Sierra Co-op 2026/SLC/SLC T-Shirt & Feather Flags/FINAL-SLC-Shirt.png": "design/sierra-tjx/slc",
+    "Sierra Co-op 2026/Jacksonville GO Digital Billboard/Option 2.png":     "design/sierra-tjx/iterations",
+    "Sierra Co-op 2026/Jacksonville GO Digital Billboard/Option 3.png":     "design/sierra-tjx/iterations",
+    "Sierra Co-op 2026/Jacksonville GO Digital Billboard/option 4.png":     "design/sierra-tjx/iterations",
+}
 
 IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".tif", ".tiff", ".heic"}
 
@@ -158,14 +172,14 @@ def export(src: Path, dest_dir: Path) -> str:
 
 
 def all_sources():
-    mapping = dict(SOURCES)
-    default_parent = PORTFOLIO / DEFAULT_PARENT
-    if default_parent.is_dir():
-        for folder in sorted(default_parent.iterdir()):
-            key = f"{DEFAULT_PARENT}/{folder.name}"
-            if folder.is_dir() and key not in mapping:
-                mapping[key] = f"{DEFAULT_SECTION}/{slugify(folder.name)}"
-                print(f"Note: '{key}' isn't listed in SOURCES, so it goes to images/{mapping[key]}")
+    mapping = {}
+    for parent, section in AUTO_SECTIONS.items():
+        folder = PORTFOLIO / parent
+        if folder.is_dir():
+            for sub in sorted(folder.iterdir()):
+                if sub.is_dir():
+                    mapping[f"{parent}/{sub.name}"] = f"{section}/{slugify(sub.name)}"
+    mapping.update(SOURCES)  # explicit names win
     return mapping
 
 
@@ -186,6 +200,13 @@ def main():
             counts[export(f, dest_dir)] += 1
 
     make_resume_preview()
+    for source, target in EXTRA_FILES.items():
+        f = PORTFOLIO / source
+        if f.is_file():
+            counts[export(f, SITE_IMAGES / target)] += 1
+        else:
+            print(f"Note: '{source}' doesn't exist, skipping")
+
     write_image_list()
     print(f"\nDone: {counts['exported']} exported, {counts['skipped']} already up to date, "
           f"{counts['failed']} failed.")
@@ -230,6 +251,16 @@ def write_image_list():
         lines.append(f'  "{folder}": [')
         lines += [f'    "{n}",' for n in names]
         lines.append("  ],")
+    lines.append("};")
+    # width x height of every raster image, so pages can reserve space and line images up
+    lines.append("window.IMAGE_SIZES = {")
+    for folder, names in library.items():
+        for n in names:
+            if n.endswith(".svg"):
+                continue
+            path = SITE_IMAGES / folder / n
+            w, h = sips_value(path, "pixelWidth"), sips_value(path, "pixelHeight")
+            lines.append(f'  "{folder}/{n}": [{w}, {h}],')
     lines.append("};")
     out = SITE_IMAGES.parent / "js" / "image-list.js"
     out.parent.mkdir(exist_ok=True)
